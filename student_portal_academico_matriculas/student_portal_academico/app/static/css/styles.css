@@ -1,0 +1,8 @@
+
+:root {
+  --primary: #5b2aa6;
+}
+.navbar.bg-primary { background-color: var(--primary) !important; }
+.btn-primary { background-color: var(--primary); border-color: var(--primary); }
+.card { border-radius: 1rem; }
+.avatar { width: 56px; height: 56px; font-size: 24px; }

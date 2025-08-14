@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Matrículas - Listado{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm border-0">
+  <div class="card-body">
+    <h5 class="mb-3">Matrículas por estudiante</h5>
+
+    {% if data %}
+      <div class="list-group">
+        {% for row in data %}
+          <div class="list-group-item">
+            <div class="fw-semibold">
+              {{ row.student.fullname | e }}
+              <span class="text-muted small">{{ row.student.email | e }}</span>
+            </div>
+
+            {% if row.subjects %}
+              <div class="small text-muted">
+                Materias:
+                {% for s in row.subjects %}
+                  {{ s.name | e }}{% if not loop.last %}, {% endif %}
+                {% endfor %}
+              </div>
+            {% else %}
+              <div class="small text-muted">Sin materias</div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-muted">No hay estudiantes matriculados.</p>
+    {% endif %}
+
+  </div>
+</div>
+{% endblock %}

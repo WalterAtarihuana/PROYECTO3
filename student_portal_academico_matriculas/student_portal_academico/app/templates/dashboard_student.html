@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Mis materias{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <h5 class="mb-3">Materias inscritas</h5>
+        {% if subjects %}
+          <ul class="list-group">
+            {% for s in subjects %}
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                {{ s.name }}
+                <span class="badge bg-primary rounded-pill">Inscrito</span>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <div class="text-muted">Aún no tienes materias asignadas.</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

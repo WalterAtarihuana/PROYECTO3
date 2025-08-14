@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Inicio (Admin){% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <h5 class="mb-3">Panel de administración</h5>
+        <div class="list-group">
+          <a href="{{ url_for('admin.students') }}" class="list-group-item list-group-item-action">Gestionar estudiantes</a>
+          <a href="{{ url_for('admin.subjects') }}" class="list-group-item list-group-item-action">Gestionar materias</a>
+          <a href="{{ url_for('admin.enroll') }}" class="list-group-item list-group-item-action">Asignar matrículas</a>
+          <a href="{{ url_for('admin.enrollments_list') }}" class="list-group-item list-group-item-action">Ver matrículas</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

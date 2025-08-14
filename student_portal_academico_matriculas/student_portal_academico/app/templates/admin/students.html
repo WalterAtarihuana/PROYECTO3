@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Estudiantes{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <h5 class="mb-3">Nuevo estudiante</h5>
+        <form method="POST">
+          {{ form.hidden_tag() }}
+          <div class="mb-3">
+            {{ form.fullname.label(class="form-label") }}
+            {{ form.fullname(class="form-control") }}
+          </div>
+          <div class="mb-3">
+            {{ form.email.label(class="form-label") }}
+            {{ form.email(class="form-control") }}
+          </div>
+          <div class="mb-3">
+            {{ form.password.label(class="form-label") }}
+            {{ form.password(class="form-control") }}
+            <div class="form-text">Si la dejas vacía, se usará una temporal.</div>
+          </div>
+          {{ form.submit(class="btn btn-primary") }}
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <h5 class="mb-3">Listado</h5>
+        <ul class="list-group">
+          {% for u in students %}
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <div>
+              <div class="fw-semibold">{{ u.fullname }}</div>
+              <div class="text-muted small">{{ u.email }}</div>
+            </div>
+            <form method="POST" action="{{ url_for('admin.student_delete', uid=u.id) }}" onsubmit="return confirm('¿Eliminar estudiante?')">
+              {{ csrf_token() }}
+              <button class="btn btn-sm btn-outline-danger">Eliminar</button>
+            </form>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

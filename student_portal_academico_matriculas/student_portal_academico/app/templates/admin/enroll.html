@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Matrículas{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <h5 class="mb-3">Asignar materias a estudiante</h5>
+        <form method="POST">
+          {{ form.hidden_tag() }}
+          <div class="mb-3">
+            {{ form.student_id.label(class="form-label") }}
+            {{ form.student_id(class="form-select") }}
+          </div>
+          <div class="mb-3">
+            {{ form.subject_ids.label(class="form-label") }}
+            {{ form.subject_ids(class="form-select", multiple=True, size=6) }}
+          </div>
+          {{ form.submit(class="btn btn-primary") }}
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
